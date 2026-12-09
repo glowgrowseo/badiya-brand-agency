@@ -1,0 +1,523 @@
+/* ==========================================================================
+   Badiya Brand — Design System Tokens & Base Primitives
+   Reference Visual Architecture: Dynamic Dreamz x Badiya Brand Identity
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--bb-font-body);
+  color: var(--bb-ink);
+  background-color: var(--bb-white);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+img, svg, video, iframe {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Accessibility Skip Link */
+.skip-to-content-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--bb-primary);
+  color: var(--bb-white);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: top 0.2s ease;
+}
+.skip-to-content-link:focus {
+  top: 16px;
+}
+
+/* Container System (Up to 1360px Wide Desktop) */
+.bb-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (max-width: 767px) {
+  .bb-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Typography Scale */
+h1, h2, h3, h4, h5, h6, .bb-h1, .bb-h2, .bb-h3 {
+  font-family: var(--bb-font-display);
+  color: var(--bb-ink);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1, .bb-h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.18;
+}
+
+h2, .bb-h2 {
+  font-size: clamp(26px, 2.8vw, 38px);
+  line-height: 1.28;
+}
+
+h3, .bb-h3 {
+  font-size: clamp(19px, 1.5vw, 22px);
+  line-height: 1.38;
+}
+
+h4 {
+  font-size: 18px;
+  line-height: 1.44;
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--bb-muted);
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Eyebrow Label with Accent Rule */
+.bb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bb-ink);
+  margin-bottom: 14px;
+}
+
+.bb-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background-color: var(--bb-primary);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.bb-eyebrow--green::before {
+  background-color: var(--bb-primary);
+}
+
+.bb-eyebrow--light {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.bb-eyebrow--light::before {
+  background-color: var(--bb-gold);
+}
+
+/* Signature Slide-Wipe Pill Buttons (Reference .btn system) */
+.bb-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-family: var(--bb-font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  border: 2px solid transparent;
+  z-index: 1;
+  transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  white-space: nowrap;
+}
+
+.bb-btn span, .bb-btn svg {
+  position: relative;
+  z-index: 2;
+}
+
+.bb-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bb-btn:hover svg {
+  transform: translate(3px, -2px);
+}
+
+.bb-btn--primary {
+  background-color: var(--bb-primary);
+  color: var(--bb-white);
+  border-color: var(--bb-primary);
+}
+
+.bb-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--bb-ink);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.bb-btn--primary:hover::after {
+  transform: translateX(0);
+}
+
+.bb-btn--primary:hover {
+  border-color: var(--bb-ink);
+  box-shadow: 0 10px 26px rgba(5, 111, 58, 0.22);
+}
+
+.bb-btn--warm {
+  background-color: var(--bb-accent-warm);
+  color: var(--bb-white);
+  border-color: var(--bb-accent-warm);
+}
+
+.bb-btn--warm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--bb-ink);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.bb-btn--warm:hover::after {
+  transform: translateX(0);
+}
+
+.bb-btn--warm:hover {
+  border-color: var(--bb-ink);
+}
+
+.bb-btn--outline {
+  background-color: transparent;
+  color: var(--bb-ink);
+  border-color: #4F4F4F;
+}
+
+.bb-btn--outline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--bb-primary);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.bb-btn--outline:hover::after {
+  transform: translateX(0);
+}
+
+.bb-btn--outline:hover {
+  color: var(--bb-white);
+  border-color: var(--bb-primary);
+}
+
+.bb-btn--white {
+  background-color: var(--bb-white);
+  color: var(--bb-ink);
+  border-color: var(--bb-white);
+}
+
+.bb-btn--white::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--bb-primary);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.bb-btn--white:hover::after {
+  transform: translateX(0);
+}
+
+.bb-btn--white:hover {
+  color: var(--bb-white);
+  border-color: var(--bb-primary);
+}
+
+.bb-btn--dark {
+  background-color: var(--bb-ink);
+  color: var(--bb-white);
+  border-color: var(--bb-ink);
+}
+
+.bb-btn--dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--bb-primary);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.bb-btn--dark:hover::after {
+  transform: translateX(0);
+}
+
+.bb-btn--dark:hover {
+  border-color: var(--bb-primary);
+}
+
+.bb-btn--sm {
+  padding: 11px 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 575px) {
+  .bb-btn {
+    white-space: normal;
+    text-align: center;
+    padding: 13px 20px;
+    font-size: 13px;
+    max-width: 100%;
+  }
+}
+
+.bb-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bb-primary);
+}
+
+.bb-link-arrow svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s ease;
+}
+
+.bb-link-arrow:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* Split Section Header Utility (Reference Layout Rhythm) */
+.bb-section {
+  padding: 76px 0;
+  position: relative;
+}
+
+.bb-section--white {
+  background-color: var(--bb-white);
+}
+
+.bb-section--mint {
+  background-color: #F1F7F4;
+}
+
+.bb-section--cream-light {
+  background-color: var(--bb-cream-light);
+}
+
+.bb-section--cream-warm {
+  background-color: #FBEED5;
+}
+
+.bb-section--sage {
+  background-color: var(--bb-sage);
+}
+
+.bb-section--dark {
+  background-color: var(--bb-dark-forest);
+  color: var(--bb-white);
+}
+
+.bb-section--dark h2,
+.bb-section--dark h3,
+.bb-section--dark p {
+  color: var(--bb-white);
+}
+
+.bb-section--dark p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.bb-section-head {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 46px;
+}
+
+.bb-section-head--center {
+  grid-template-columns: 1fr;
+  text-align: center;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bb-section-head--center .bb-eyebrow {
+  justify-content: center;
+}
+
+@media (max-width: 991px) {
+  .bb-section {
+    padding: 56px 0;
+  }
+  .bb-section-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+}
+
+/* Badges & Pills */
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--bb-white);
+  border: 1px solid var(--bb-line);
+  color: var(--bb-ink);
+}
+
+.bb-pill--dark {
+  background-color: var(--bb-ink);
+  color: var(--bb-white);
+  border-color: var(--bb-ink);
+}
+
+.bb-pill--green {
+  background-color: var(--bb-sage);
+  color: var(--bb-primary);
+  border-color: rgba(5, 111, 58, 0.2);
+}
+
+/* Preloader */
+.bb-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: linear-gradient(145deg, var(--bb-cream-hero) 0%, #FFFFFF 65%, var(--bb-sage) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bb-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-14px);
+}
+
+.bb-preloader__inner {
+  width: min(320px, 84vw);
+  text-align: center;
+}
+
+.bb-preloader__logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  animation: bbPulseFloat 1.6s ease-in-out infinite;
+}
+
+.bb-preloader__track {
+  height: 4px;
+  width: 100%;
+  background: rgba(40, 40, 40, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.bb-preloader__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--bb-primary), var(--bb-gold));
+  border-radius: 10px;
+  transition: width 0.12s linear;
+}
+
+.bb-preloader__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+}
+
+@keyframes bbPulseFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .bb-preloader {
+    display: none !important;
+  }
+}
