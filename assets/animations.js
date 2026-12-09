@@ -313,7 +313,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Interactive Service Tabs
+     5. Interactive Service Tabs (Homepage + Service Detail Discover/Strategize/Grow)
      ------------------------------------------------------------------------ */
   function initServiceTabs() {
     document.querySelectorAll('[data-service-tabs]').forEach((root) => {
@@ -328,6 +328,23 @@
           });
           panels.forEach((p) => {
             p.classList.toggle('is-active', p.dataset.panel === id);
+          });
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-sd-tabs]').forEach((root) => {
+      const buttons = root.querySelectorAll('[data-sd-tab]');
+      const panels = root.querySelectorAll('[data-sd-panel]');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.sdTab;
+          buttons.forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          panels.forEach((p) => {
+            p.classList.toggle('is-active', p.dataset.sdPanel === id);
           });
         });
       });
