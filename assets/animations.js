@@ -352,20 +352,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     5b. Interactive Animated Execution Roadmap
+     5b. Interactive Animated Curved Road Milestones
      ------------------------------------------------------------------------ */
   function initRoadmaps() {
     document.querySelectorAll('[data-roadmap]').forEach((roadmap) => {
       const steps = Array.from(roadmap.querySelectorAll('[data-roadmap-step]'));
-      const fill = roadmap.querySelector('[data-roadmap-fill]');
-      const pulse = roadmap.querySelector('[data-roadmap-pulse]');
       if (!steps.length) return;
 
       const setActive = (idx) => {
         steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-        const pct = steps.length > 1 ? (idx / (steps.length - 1)) * 100 : 100;
-        if (fill) fill.style.width = pct + '%';
-        if (pulse) pulse.style.left = pct + '%';
       };
 
       steps.forEach((step, idx) => {
@@ -374,24 +369,46 @@
         step.addEventListener('click', () => setActive(idx));
       });
 
+      const roadAsphalt = roadmap.querySelector('.bb-road-asphalt');
+      const roadArrow = roadmap.querySelector('.bb-road-arrow');
+
       if (gsapEnabled && window.ScrollTrigger) {
+        if (roadAsphalt) {
+          const len = roadAsphalt.getTotalLength ? roadAsphalt.getTotalLength() : 1200;
+          window.gsap.set(roadAsphalt, { strokeDasharray: len, strokeDashoffset: len });
+          window.gsap.to(roadAsphalt, {
+            strokeDashoffset: 0,
+            duration: 1.35,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: roadmap, start: 'top 82%', once: true }
+          });
+        }
+        if (roadArrow) {
+          window.gsap.fromTo(
+            roadArrow,
+            { opacity: 0, scale: 0.5, transformOrigin: 'center' },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.45,
+              delay: 1.05,
+              ease: 'back.out(1.8)',
+              scrollTrigger: { trigger: roadmap, start: 'top 82%', once: true }
+            }
+          );
+        }
         window.gsap.fromTo(
           steps,
-          { y: 34, opacity: 0, scale: 0.96 },
+          { y: -24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
             duration: 0.65,
-            stagger: 0.1,
-            ease: 'back.out(1.2)',
+            stagger: 0.14,
+            delay: 0.25,
+            ease: 'back.out(1.5)',
             clearProps: 'transform',
-            scrollTrigger: {
-              trigger: roadmap,
-              start: 'top 82%',
-              once: true,
-              onEnter: () => setActive(0)
-            }
+            scrollTrigger: { trigger: roadmap, start: 'top 82%', once: true }
           }
         );
       } else {
