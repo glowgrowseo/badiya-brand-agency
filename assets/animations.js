@@ -352,6 +352,55 @@
   }
 
   /* ------------------------------------------------------------------------
+     5b. Interactive Animated Execution Roadmap
+     ------------------------------------------------------------------------ */
+  function initRoadmaps() {
+    document.querySelectorAll('[data-roadmap]').forEach((roadmap) => {
+      const steps = Array.from(roadmap.querySelectorAll('[data-roadmap-step]'));
+      const fill = roadmap.querySelector('[data-roadmap-fill]');
+      const pulse = roadmap.querySelector('[data-roadmap-pulse]');
+      if (!steps.length) return;
+
+      const setActive = (idx) => {
+        steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+        const pct = steps.length > 1 ? (idx / (steps.length - 1)) * 100 : 100;
+        if (fill) fill.style.width = pct + '%';
+        if (pulse) pulse.style.left = pct + '%';
+      };
+
+      steps.forEach((step, idx) => {
+        step.addEventListener('mouseenter', () => setActive(idx));
+        step.addEventListener('focus', () => setActive(idx));
+        step.addEventListener('click', () => setActive(idx));
+      });
+
+      if (gsapEnabled && window.ScrollTrigger) {
+        window.gsap.fromTo(
+          steps,
+          { y: 34, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'back.out(1.2)',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: roadmap,
+              start: 'top 82%',
+              once: true,
+              onEnter: () => setActive(0)
+            }
+          }
+        );
+      } else {
+        setActive(0);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      6. FAQ Accordions
      ------------------------------------------------------------------------ */
   function initAccordions() {
@@ -591,6 +640,7 @@
     initGSAPAnimations();
     initCounters();
     initServiceTabs();
+    initRoadmaps();
     initAccordions();
     initSliders();
     initModalsAndForms();

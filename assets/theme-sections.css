@@ -881,59 +881,245 @@
   .bb-campaigns-grid { grid-template-columns: 1fr; }
 }
 
-/* 8. WORKING PROCESS TIMELINE (5-Step Growth System) */
-.bb-process-grid {
+/* 8. EXECUTION ROADMAP / WORKING PROCESS (Animated 5-Stage Timeline) */
+.bb-roadmap {
+  position: relative;
+  padding-top: 8px;
+}
+
+.bb-roadmap-rail {
+  position: relative;
+  height: 4px;
+  margin: 0 10% 30px;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+.bb-roadmap-rail__track {
+  position: absolute;
+  inset: 0;
+  background: rgba(40, 40, 40, 0.12);
+  border-radius: 10px;
+}
+
+.bb-roadmap-rail__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--bb-primary) 0%, #0EA35A 70%, var(--bb-gold) 100%);
+  border-radius: 10px;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bb-roadmap-rail__pulse {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bb-gold);
+  border: 3px solid var(--bb-primary);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 6px rgba(5, 111, 58, 0.2);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bb-roadmap-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px;
 }
 
-.bb-process-step {
+.bb-roadmap-card {
   position: relative;
   background: var(--bb-white);
-  border: 1px solid var(--bb-line);
-  border-radius: 22px;
-  padding: 26px 22px;
-  transition: transform 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+  border: 1.5px solid var(--bb-line);
+  border-radius: 24px;
+  padding: 24px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease, background-color 0.35s ease;
 }
 
-.bb-process-step:hover {
-  transform: translateY(-6px);
-  background: var(--bb-sage);
+.bb-roadmap-card:hover,
+.bb-roadmap-card.is-active,
+.bb-roadmap-card:focus-visible {
+  transform: translateY(-8px);
   border-color: var(--bb-primary);
+  box-shadow: 0 22px 44px rgba(5, 111, 58, 0.14);
+  outline: none;
 }
 
-.bb-process-step__num {
-  display: inline-flex;
+.bb-roadmap-card.is-active {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FAF6 100%);
+}
+
+.bb-roadmap-card__top {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--bb-primary);
-  color: var(--bb-white);
-  font-family: var(--bb-font-display);
-  font-size: 16px;
-  font-weight: 700;
+  justify-content: space-between;
+  gap: 10px;
   margin-bottom: 18px;
 }
 
-.bb-process-step h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
+.bb-roadmap-node {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.bb-process-step p {
-  font-size: 13.5px;
-  line-height: 1.6;
+.bb-roadmap-node__num {
+  position: relative;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--bb-sage);
+  color: var(--bb-primary);
+  font-family: var(--bb-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.bb-roadmap-card:hover .bb-roadmap-node__num,
+.bb-roadmap-card.is-active .bb-roadmap-node__num {
+  background: var(--bb-primary);
+  color: var(--bb-white);
+  transform: scale(1.06);
+}
+
+.bb-roadmap-node__ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 17px;
+  border: 2px solid var(--bb-primary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bb-roadmap-card.is-active .bb-roadmap-node__ring {
+  animation: bbNodePulse 2.2s ease-out infinite;
+}
+
+@keyframes bbNodePulse {
+  0% { transform: scale(0.95); opacity: 0.65; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+.bb-roadmap-phase {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bb-muted);
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--bb-cream-light);
+  border: 1px solid var(--bb-line);
+}
+
+.bb-roadmap-card.is-active .bb-roadmap-phase {
+  background: var(--bb-sage);
+  color: var(--bb-primary);
+  border-color: rgba(5, 111, 58, 0.2);
+}
+
+.bb-roadmap-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--bb-cream-light);
+  color: var(--bb-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  transition: transform 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+.bb-roadmap-card__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.bb-roadmap-card:hover .bb-roadmap-card__icon,
+.bb-roadmap-card.is-active .bb-roadmap-card__icon {
+  background: var(--bb-dark-forest);
+  color: var(--bb-gold);
+  transform: rotate(-4deg) scale(1.06);
+}
+
+.bb-roadmap-card__title {
+  font-size: 17.5px;
+  margin-bottom: 10px;
+  line-height: 1.32;
+}
+
+.bb-roadmap-card__desc {
+  font-size: 13.8px;
+  line-height: 1.62;
+  margin-bottom: 0;
+}
+
+.bb-roadmap-card__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--bb-primary), var(--bb-gold));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bb-roadmap-card:hover .bb-roadmap-card__bar,
+.bb-roadmap-card.is-active .bb-roadmap-card__bar {
+  transform: scaleX(1);
 }
 
 @media (max-width: 1180px) {
-  .bb-process-grid { grid-template-columns: repeat(3, 1fr); }
+  .bb-roadmap-rail {
+    display: none;
+  }
+  .bb-roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (max-width: 767px) {
-  .bb-process-grid { grid-template-columns: 1fr; }
+@media (max-width: 680px) {
+  .bb-roadmap-grid {
+    grid-template-columns: 1fr;
+    position: relative;
+    padding-left: 24px;
+  }
+  .bb-roadmap-grid::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 7px;
+    width: 3px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--bb-primary) 0%, var(--bb-gold) 100%);
+  }
+  .bb-roadmap-card:hover,
+  .bb-roadmap-card.is-active {
+    transform: translateX(4px);
+  }
 }
 
 /* 9. CITY-BASED MARKETING SECTION */
